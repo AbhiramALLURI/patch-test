@@ -7,7 +7,8 @@ def main() -> None:
     cases = [(0, 422), (1, 200), (100, 200), (101, 422)]
     failures = []
 
-    with TestClient(app) as client:
+    # Inspect the HTTP response an API caller would receive if the app crashes.
+    with TestClient(app, raise_server_exceptions=False) as client:
         for page_size, expected_status in cases:
             response = client.get("/items", params={"page_size": page_size})
             if response.status_code != expected_status:
